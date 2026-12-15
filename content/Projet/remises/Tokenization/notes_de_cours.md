@@ -1,5 +1,5 @@
 +++
-title = "Notes de cours - Tokenization"
+title = "Notes de cours - Tokenisation"
 weight = 2
 +++
 

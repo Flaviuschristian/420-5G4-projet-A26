@@ -22,7 +22,7 @@ Dans ce laboratoire, vous allez coder et faire tourner un algorithme de tokenisa
 ## Consignes du laboratoire
 
 ### 1. Découverte des modes de découpage
-- Copiez le code de départ dans un fichier `tokenizer_lab.py` et complétez d'abord les modes de base (`"word"`, `"char"` et `"bpe"`).
+- Télécharger le fichier `tokenizer_lab.py` (au bas de la page) et complétez d'abord les modes de base (`"word"`, `"char"` et `"bpe"`).
 - Testez une phrase contenant des accents, une apostrophe, des chiffres (comme `1234` ou `2026`) et une faute de frappe (par exemple `"algoritme"`).
 - Regardez la liste des jetons obtenus, le nombre total de jetons et l'apparition de `<UNK>` lorsqu'un mot ne se trouve pas dans le vocabulaire connu.
 
@@ -55,7 +55,7 @@ Faites plusieurs essais sur un petit corpus d'entraînement et une phrase de tes
 3. Votre synthèse (5 à 8 lignes) expliquant comment les paramètres influencent le découpage et le nombre de jetons.
 
 
-## Code de départ (`starter.py`)
+## Code de départ (`tokenizer_lab.py`) (Fichier présent eu bas de la page)
 
 ```python
 from collections import Counter
@@ -206,6 +206,8 @@ if __name__ == "__main__":
         tokens = run_tokenizer(
             test_sentence,
             training_texts=sample_corpus,
+            # Retire "mode" de cfg pour éviter un doublon avec mode=cfg["mode"] plus bas,
+            # puis ** décompresse les autres paramètres de cfg en arguments nommés.
             **{k: v for k, v in cfg.items() if k != "mode"},
             mode=cfg["mode"],
         )
@@ -213,8 +215,12 @@ if __name__ == "__main__":
         print(f"Nombre de jetons : {len(tokens)} -> {tokens}\n")
 
 ```
-## Solution
+
+## Voici le fichier
+> [**tokenizer_lab.py**](tokenizer_lab.py)
 
 ## Solution 
 > [!warning]- Solution
 > [**solution.py**](solution.py)
+
+>Le code fournit à été réalisé à l'aide de https://www.geeksforgeeks.org/

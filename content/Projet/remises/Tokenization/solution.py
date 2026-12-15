@@ -202,6 +202,8 @@ if __name__ == "__main__":
         tokens, vocab = run_tokenizer(
             test_sentence,
             training_texts=sample_corpus,
+            # Retire "mode" de cfg pour éviter un doublon avec mode=cfg["mode"] plus bas,
+            # puis ** décompresse les autres paramètres de cfg en arguments nommés.
             **{k: v for k, v in cfg.items() if k != "mode"},
             mode=cfg["mode"],
         )
